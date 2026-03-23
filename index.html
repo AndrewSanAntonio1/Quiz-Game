@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game</title>
+    <style>
+        .container {
+            width: 400px;
+            height: auto;
+            padding: 20px 40px;
+            border: 2px outset;
+            border-radius: 10px;
+            text-align: center;
+            margin: 250px;
+            margin-left: 500px;
+        }
+        .container h1 {
+            font-size: 45px;
+            color: red;
+            font-family: Verdana;
+        }
+        .container p {
+            font-family: Verdana;
+        }
+        .container .quiz-button{
+            font-size: 18px;
+            color: white;
+            background-color: rgb(244, 96, 96);
+            border: none;
+            border-radius: 10px;
+            text-align: center;
+            width: 150px;
+            height: 40px;
+        }
+        .container .quiz-button:hover{
+            background-color: red;
+        }
+        .quiz-container {
+            width: 400px;
+            height: auto;
+            padding: 20px 40px;
+            border: 2px outset;
+            border-radius: 10px;
+            text-align: center;
+            margin: 200px;
+            margin-left: 500px;
+            font-family: Verdana;
+        }
+        .quiz-container h1{
+            font-size: 20px;
+            margin-bottom: 50px;
+        }
+        .question {
+            position: absolute;
+            margin-top: -35px;
+        }
+        .js-score{
+            position: absolute;
+            margin-top: -35px;
+            margin-left: 300px;
+        }
+        .option{
+            margin-top: 1%;
+            width: 100%;
+            background-color: rgb(255, 213, 213);
+            padding: 10px;
+            text-align: left;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .option:hover {
+            background-color: rgb(255, 181, 181);
+        }
+        .progress {
+            width: 104%;
+            height: 10px;
+            background: linear-gradient(to right, rgb(255, 200, 200), rgb(255, 180, 180)); /* light gradient */
+            margin-top: 10px;
+            border-radius: 25px; 
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1); 
+        }
+
+        .quiz-result {
+            width: 400px;
+            height: auto;
+            padding: 20px 40px;
+            border: 2px outset;
+            border-radius: 10px;
+            text-align: center;
+            margin: 250px;
+            margin-left: 500px;
+            display: none;
+        }
+        .display {
+            width: 100%;
+            height: auto;
+            padding: 10px 10px;
+            background-color: rgb(255, 187, 187);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .restart-button {
+            font-size: 18px;
+            color: white;
+            background-color: rgb(244, 96, 96);
+            border: none;
+            border-radius: 10px;
+            text-align: center;
+            width: 150px;
+            height: 40px;
+        }
+        .restart-button:hover {
+            background-color: red;
+        }
+        .display h4 {
+            font-size: 20px;
+            color: rgb(255, 51, 15);
+        }
+        .progress1 {
+            width: 0%; 
+            height: 100%;
+            background: linear-gradient(to right, rgb(255, 100, 100), rgb(255, 50, 50)); 
+            transition: width 0.5s ease-in-out; 
+        }
+        .progress2 {
+            width: 20%; 
+            height: 100%;
+            background: linear-gradient(to right, rgb(255, 100, 100), rgb(255, 50, 50)); 
+            transition: width 0.5s ease-in-out; 
+        }
+        .progress3 {
+            width: 40%; 
+            height: 100%;
+            background: linear-gradient(to right, rgb(255, 100, 100), rgb(255, 50, 50)); 
+            transition: width 0.5s ease-in-out; 
+        }
+        .progress4 {
+            width: 60%; 
+            height: 100%;
+            background: linear-gradient(to right, rgb(255, 100, 100), rgb(255, 50, 50)); 
+            transition: width 0.5s ease-in-out; 
+        }
+        .progress5 {
+            width: 80%; 
+            height: 100%;
+            background: linear-gradient(to right, rgb(255, 100, 100), rgb(255, 50, 50)); 
+            transition: width 0.5s ease-in-out; 
+        }
+        .question1 {
+            display: none;
+        }
+        .question2 {
+            display: none;
+        }
+        .question3 {
+            display: none;
+        }
+        .question4 {
+            display: none;
+        }
+        .question5 {
+            display: none;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Time!</h1>
+        <p>Test your knowledge with these fun questions</p>
+        <button class="js-start-quiz-button quiz-button">Start Quiz</button>
+    </div>
+
+    <div class="quiz-container question1">
+        <h1 class="js-question">What is the capital of France?</h1>
+        <p class="question">Question 1 of 5</p>
+        <p class="js-score">Score: 0</p>
+        <div class="js-ans1 option">London</div>
+        <div class="js-ans1 option">Berlin</div>
+        <div class="js-ans1 option">Paris</div>
+        <div class="js-ans1 option">Madrid</div>
+        <div class="progress">
+            <div class="progress1"></div>
+        </div>
+    </div>
+    <div class="quiz-container question2">
+        <h1 class="js-question">Which planet is known as the Red Planet?</h1>
+        <p class="question">Question 2 of 5</p>
+        <p class="js-score">Score: 0</p>
+        <div class="js-ans2 option">Venus</div>
+        <div class="js-ans2 option">Mars</div>
+        <div class="js-ans2 option">Jupiter</div>
+        <div class="js-ans2 option">Saturn</div>
+        <div class="progress">
+            <div class="progress2"></div>
+        </div>
+    </div>
+    <div class="quiz-container question3">
+        <h1 class="js-question">What is the largest ocean on Earth?</h1>
+        <p class="question">Question 3 of 5</p>
+        <p class="js-score">Score: 0</p>
+        <div class="js-ans3 option">Atlantic Ocean</div>
+        <div class="js-ans3 option">Indian Ocean</div>
+        <div class="js-ans3 option">Arctic Ocean</div>
+        <div class="js-ans3 option">Pacific Ocean</div>
+        <div class="progress">
+            <div class="progress3"></div>
+        </div>
+    </div>
+    <div class="quiz-container question4">
+        <h1 class="js-question">Which of these is not a programming language?</h1>
+        <p class="question">Question 4 of 5</p>
+        <p class="js-score">Score: 0</p>
+        <div class="js-ans4 option">Python</div>
+        <div class="js-ans4 option">Java</div>
+        <div class="js-ans4 option">Banana</div>
+        <div class="js-ans4 option">C#</div>
+        <div class="progress">
+            <div class="progress4"></div>
+        </div>
+    </div>
+    <div class="quiz-container question5">
+        <h1 class="js-question">What is the chemical symbol for gold?</h1>
+        <p class="question">Question 5 of 5</p>
+        <p class="js-score">Score: 0</p>
+        <div class="js-ans5 option">Go</div>
+        <div class="js-ans5 option">Gd</div>
+        <div class="js-ans5 option">Au</div>
+        <div class="js-ans5 option">Ag</div>
+        <div class="progress">
+            <div class="progress5"></div>
+        </div>
+    </div>
+
+    <div class="quiz-result">
+        <h1>Quiz Results</h1>
+        <div class="display">
+            <p class="display-score"></p>
+            <h4>Good effort! Keep Leaning!</h4>
+        </div>
+        <button class="js-restart-quiz-button restart-button">Restart Quiz</button>
+    </div>
+    <script>
+        const displayFinalScore = document.querySelector('.display-score');
+        const quizResult = document.querySelector('.quiz-result');
+        const container = document.querySelector('.container');
+        const quizButton = document.querySelector('.js-start-quiz-button');
+
+        const question = [
+            document.querySelector('.question1'),
+            document.querySelector('.question2'),
+            document.querySelector('.question3'),
+            document.querySelector('.question4'),
+            document.querySelector('.question5')
+        ];
+
+        let currentQues = 0;
+        let score = 0;
+
+        quizButton.addEventListener('click', () => {
+            container.style.display = 'none';
+            question[currentQues].style.display = 'block';
+        });
+
+        function nextQues(isCorrect) {
+            if(isCorrect){
+                score += 1;
+            }
+
+            question[currentQues].style.display = 'none';
+            currentQues++;
+
+            if (currentQues < question.length) {
+                question[currentQues].style.display = 'block'; 
+                question[currentQues].querySelector('.js-score').innerHTML = `Score: ${score}`;
+            } else {
+                quizResult.style.display = 'block';
+                displayFinalScore.innerHTML = `You scored ${score} out of 5`;
+            }
+        }
+
+        question.forEach((question, index) => { 
+            const options = question.querySelectorAll('.option');
+
+            options.forEach(option => {
+                option.addEventListener('click', () => {
+
+                    let correct = false;
+                    switch(index){
+                        case 0:
+                            correct = option.textContent === 'Paris'; 
+                            break;
+                        case 1:
+                            correct = option.textContent === 'Mars';
+                            break;
+                        case 2:
+                            correct = option.textContent === 'Pacific Ocean'; 
+                            break;
+                        case 3:
+                            correct = option.textContent === 'Banana'; 
+                            break;
+                        case 4:
+                            correct = option.textContent === 'Au'; 
+                            break;
+                    }
+
+                    const progressBar = question.querySelector('div.progress > div');
+                    progressBar.style.width = `${(index+1)/question.length*100}%`;
+
+                    question.querySelector('.js-score').textContent = `Score: ${score + (correct ? 1 : 0)}`;
+
+                    nextQues(correct); 
+                });
+            });
+        });
+        document.querySelector('.js-restart-quiz-button').addEventListener('click', () => {
+            score = 0;
+            currentQues = 0;
+            quizResult.style.display = 'none';
+            question[currentQues].style.display = 'block';
+            question[currentQues].querySelector('.js-score').innerHTML = `Score: ${score}`;
+        })
+    </script>
+</body>
+</html>
